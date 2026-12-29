@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #752092;
+  --color-brand-hover: #61197a;
+  --color-brand-soft: #f5e8f7;
+  --color-brand-tint: #f0dff6;
+  --color-brand-mid: #86339b;
+  --color-brand-orchid: #c957bc;
+  --color-brand-orbit: #b551b0;
+
+  --color-canvas: #fbf9fc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8f9fb;
+  --color-surface-pill: #f1f3f6;
+  --color-row-alt: #f8f3fa;
+
+  --color-line: #eeeaf1;
+  --color-line-strong: #ddd5df;
+  --color-line-input: #cfc8d4;
+
+  --color-ink: #141b29;
+  --color-ink-2: #292334;
+  --color-ink-muted: #605769;
+  --color-ink-soft: #777280;
+
+  --color-amber-soft: #fff3d6;
+  --color-amber-bg: #fff9eb;
+  --color-amber-border: #ffe3b3;
+  --color-amber-ink: #996608;
+  --color-amber-gold: #ffc872;
+
+  --color-rose-soft: #fbe7ea;
+  --color-rose-ink: #ab4552;
+
+  --color-green-soft: #e1f5e9;
+  --color-green-ink: #277b55;
+
+  --color-blue-soft: #e5eefb;
+  --color-blue-ink: #3766a5;
+
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #fbf9fc;
+    color: #141b29;
+    margin: 0;
+    padding: 0;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+/* Signature notched floating-label field matching Figma SVGs */
+.teamin-field {
+  position: relative;
+}
+
+.teamin-field-label {
+  position: absolute;
+  top: -8px;
+  left: 14px;
+  padding: 0 5px;
+  background-color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #4c4654;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.teamin-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #cbc5d0;
+  background-color: #ffffff;
+  color: #292334;
+  font-size: 14px;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.teamin-input::placeholder {
+  color: #8c8695;
+}
+
+.teamin-input:focus {
+  border-color: #752092;
+  box-shadow: 0 0 0 3px rgba(117, 32, 146, 0.12);
+}
+
+.teamin-input:disabled,
+.teamin-input[readonly] {
+  background-color: #ffffff;
+  color: #292334;
+}
+
+/* Subtle card shadow matching crisp Figma export */
+.teamin-card {
+  background-color: #ffffff;
+  border: 1px solid #eeeaf1;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(20, 27, 41, 0.02);
+}
+
+.teamin-modal-shadow {
+  box-shadow: 0 24px 60px rgba(20, 27, 41, 0.18), 0 4px 16px rgba(117, 32, 146, 0.08);
+}
+
+.teamin-toast-shadow {
+  box-shadow: 0 14px 36px rgba(20, 27, 41, 0.12), 0 2px 8px rgba(117, 32, 146, 0.06);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideInToast {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast {
+  animation: slideInToast 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #ddd5df;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b5afbd;
+}
